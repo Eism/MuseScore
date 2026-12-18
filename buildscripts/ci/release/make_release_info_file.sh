@@ -25,12 +25,14 @@ GITHUB_TOKEN=""
 GITHUB_REPOSITORY=""
 
 RELEASE_TAG=""
+OUTPUT_FILE_NAME="release_info.json"
 
 while [[ "$#" -gt 0 ]]; do
     case $1 in
         --token) GITHUB_TOKEN="$2"; shift ;;
         --repo) GITHUB_REPOSITORY="$2"; shift ;;
         --release_tag) RELEASE_TAG="$2"; shift ;;
+        --output_file_name) OUTPUT_FILE_NAME="$2"; shift ;;
         *) echo "Unknown parameter passed: $1"; exit 1 ;;
     esac
     shift
@@ -47,10 +49,10 @@ RELEASE_INFO=$(curl \
   $RELEASE_URL)
 
 mkdir -p $ARTIFACTS_DIR
-echo $RELEASE_INFO > $ARTIFACTS_DIR/release_info.json
-cat $ARTIFACTS_DIR/release_info.json
+echo "$RELEASE_INFO" > "$ARTIFACTS_DIR/$OUTPUT_FILE_NAME"
+cat "$ARTIFACTS_DIR/$OUTPUT_FILE_NAME"
 
 pip install markdown
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-python3 $HERE/correct_release_info.py ${ARTIFACTS_DIR}/release_info.json
+python3 "$HERE/correct_release_info.py" "$ARTIFACTS_DIR/$OUTPUT_FILE_NAME"

@@ -10,6 +10,10 @@ on:
       tag:
         description: 'Release tag (latest stable by default)'
         required: false
+      major_upgrade_tag:
+        description: 'Optional next major release tag to announce side-by-side (e.g. v5.0.0)'
+        required: false
+        default: ''
   workflow_call:
     inputs:
       mode:
@@ -21,6 +25,11 @@ on:
         description: 'Release tag (latest stable by default)'
         type: string
         required: false
+      major_upgrade_tag:
+        description: 'Optional next major release tag to announce side-by-side (e.g. v5.0.0)'
+        type: string
+        required: false
+        default: ''
       environment:
         description: "Environment: use 'production' to prompt for approval"
         default: ''
@@ -55,7 +64,19 @@ jobs:
           bash ./buildscripts/ci/release/make_release_info_file.sh \
             --token ${{ secrets.GITHUB_TOKEN }} \
             --repo ${{ github.repository }} \
-            --release_tag ${{ inputs.tag }}
+            --release_tag "${{ inputs.tag }}"
+
+          if [ -n "${{ inputs.major_upgrade_tag }}" ]; then
+            bash ./buildscripts/ci/release/make_release_info_file.sh \
+              --token ${{ secrets.GITHUB_TOKEN }} \
+              --repo ${{ github.repository }} \
+              --release_tag "${{ inputs.major_upgrade_tag }}" \
+              --output_file_name "major_upgrade_info.json"
+
+            python3 ./buildscripts/ci/release/attach_major_upgrade.py \
+              build.artifacts/release_info.json \
+              build.artifacts/major_upgrade_info.json
+          fi
 
           bash ./buildscripts/ci/release/push_file_to_s3.sh \
             --s3_key ${{ secrets.S3_KEY_UPDATE }} \
