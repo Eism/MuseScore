@@ -278,9 +278,8 @@ jobs:
       env:
         WIN_SIGN_S3_SECRET: ${{ secrets.WIN_SIGN_S3_SECRET }}
         WIN_SIGN_S3_KEY: ${{ secrets.WIN_SIGN_S3_KEY }}
-        WIN_MSI_GUID: ${{ env.BUILD_MODE == 'stable' && secrets.WIN_MSI_STABLE_MU4_GUID || secrets.WIN_MSI_TESTING_MU4_GUID }}
       run: |
-        buildscripts\ci\windows\package.bat --arch ${{ matrix.platform == 'windows_arm64' && 'aarch64' || 'x86_64' }} --signsecret "%WIN_SIGN_S3_SECRET%" --signkey "%WIN_SIGN_S3_KEY%" --guid %WIN_MSI_GUID%
+        buildscripts\ci\windows\package.bat --arch ${{ matrix.platform == 'windows_arm64' && 'aarch64' || 'x86_64' }} --signsecret "%WIN_SIGN_S3_SECRET%" --signkey "%WIN_SIGN_S3_KEY%"
     - name: Checksum
       run: |
         bash ./muse/buildscripts/ci/tools/checksum.sh

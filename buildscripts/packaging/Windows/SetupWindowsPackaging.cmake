@@ -41,7 +41,7 @@ endif(MUSE_APP_UNSTABLE)
 set(MUSESCORE_EXECUTABLE_NAME ${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_VERSION_MAJOR})
 
 set(CPACK_PACKAGE_FILE_NAME "${MUSE_APP_NAME_MACHINE_READABLE}-${MUSE_APP_VERSION}${git_date_string}")
-set(CPACK_PACKAGE_INSTALL_DIRECTORY "${MUSE_APP_NAME_MACHINE_READABLE} ${MUSE_APP_VERSION_MAJOR}")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "${MUSE_APP_NAME_HUMAN_READABLE} ${MUSE_APP_VERSION_MAJOR}")
 
 set(CPACK_PACKAGE_EXECUTABLES "${MUSESCORE_EXECUTABLE_NAME}" "${MUSE_APP_NAME_HUMAN_READABLE} ${MUSE_APP_VERSION_MAJOR}") # exe name, label
 set(CPACK_CREATE_DESKTOP_LINKS "${MUSESCORE_EXECUTABLE_NAME}" "${MUSE_APP_NAME_HUMAN_READABLE} ${MUSE_APP_VERSION_MAJOR}") # exe name, label
@@ -64,21 +64,38 @@ endif()
 
 message(STATUS "[SetupWindowsPackaging.cmake] CPACK_WIX_PRODUCT_GUID: ${CPACK_WIX_PRODUCT_GUID}")
 
+# DNS namespace UUID (RFC 4122) for deterministic per-(major, track) UUIDv5 derivation.
+set(_MUSE_UUID_NAMESPACE "6ba7b810-9dad-11d1-80b4-00c04fd430c8")
+
+string(TOLOWER "${BUILD_MODE}" _MUSE_WIN_TRACK)
+if(NOT _MUSE_WIN_TRACK)
+    set(_MUSE_WIN_TRACK "dev")
+endif()
+
 if(NOT CPACK_WIX_UPGRADE_GUID)
-    set(CPACK_WIX_UPGRADE_GUID "11111111-1111-1111-1111-111111111111")
+    string(UUID CPACK_WIX_UPGRADE_GUID
+        NAMESPACE "${_MUSE_UUID_NAMESPACE}"
+        NAME "org.musescore.msi.upgrade.${MUSE_APP_VERSION_MAJOR}.${_MUSE_WIN_TRACK}"
+        TYPE SHA1
+        UPPER
+    )
 endif()
 
 message(STATUS "[SetupWindowsPackaging.cmake] CPACK_WIX_UPGRADE_GUID: ${CPACK_WIX_UPGRADE_GUID}")
 
 if(NOT CPACK_WIX_REGISTER_TYPES_GUID)
-    set(CPACK_WIX_REGISTER_TYPES_GUID "76707452-ee26-4f9a-9650-2cf2c70a6448")
+    string(UUID CPACK_WIX_REGISTER_TYPES_GUID
+        NAMESPACE "${_MUSE_UUID_NAMESPACE}"
+        NAME "org.musescore.msi.register-types.${MUSE_APP_VERSION_MAJOR}.${_MUSE_WIN_TRACK}"
+        TYPE SHA1
+        UPPER
+    )
 endif()
 
 if(NOT CPACK_WIX_SHARED_TYPES_GUID)
-    # Deterministic UUIDv5 (RFC 4122 DNS namespace) shared across major versions
-    # for the permanent RegisterSharedTypes component.
+    # Shared across major versions for the permanent RegisterSharedTypes component.
     string(UUID CPACK_WIX_SHARED_TYPES_GUID
-        NAMESPACE "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+        NAMESPACE "${_MUSE_UUID_NAMESPACE}"
         NAME "org.musescore.msi.shared-types"
         TYPE SHA1
         UPPER
