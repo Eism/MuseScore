@@ -331,6 +331,8 @@ else()
 endif()
 set(MUSE_APP_ALLOW_UPDATE_ON_PRERELEASE ${MUSESCORE_ALLOW_UPDATE_ON_PRERELEASE})
 
+set(MUSE_APP_UPDATE_FEED_BASE_URL "https://updates.musescore.org/feed/v${MUSE_APP_VERSION_MAJOR}")
+
 # MuseScore uses only the async interactive
 set(MUSE_MODULE_INTERACTIVE_SYNC_SUPPORTED OFF)
 

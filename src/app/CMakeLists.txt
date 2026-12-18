@@ -200,6 +200,8 @@ endif()
 ###########################################
 # Resources
 ###########################################
+configure_file("configs/update.cfg.in" "${CMAKE_CURRENT_BINARY_DIR}/configs/update.cfg" @ONLY)
+
 qt_add_resources(APP_RCC_SOURCES app.qrc)
 if (OS_IS_WIN)
     qt_add_resources(APP_RCC_SOURCES app_win.qrc)
@@ -236,6 +238,12 @@ qt_add_executable(MuseScoreStudio
     ${APP_RCC_SOURCES}
     ${MSCORE_APPEND_SRC}
     ${APP_SRC}
+)
+
+qt_add_resources(MuseScoreStudio app_update_config
+    PREFIX "/configs"
+    BASE "${CMAKE_CURRENT_BINARY_DIR}/configs"
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/configs/update.cfg"
 )
 
 ###########################################
