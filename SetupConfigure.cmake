@@ -66,7 +66,9 @@ endif()
 
 if (MUSE_APP_UNSTABLE)
     set(MUSE_APP_GUI_IDENTIFIER "${MUSE_APP_GUI_IDENTIFIER}Development")
-endif(MUSE_APP_UNSTABLE)
+elseif (BUILD_MODE STREQUAL "TESTING")
+    set(MUSE_APP_GUI_IDENTIFIER "${MUSE_APP_GUI_IDENTIFIER}${MUSE_APP_RELEASE_CHANNEL}")
+endif()
 
 # Branding for framework executables that stand in for the application.
 set(MUSE_APP_ICON_WIN "${PROJECT_SOURCE_DIR}/share/icons/AppIcon/MS4_AppIcon.ico")
