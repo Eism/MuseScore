@@ -42,11 +42,23 @@ done
 
 echo "=== Get release info ==="
 
+set +e
 bash ./buildscripts/ci/release/get_file_from_s3.sh \
     --s3_key "${S3_KEY}" \
     --s3_secret "${S3_SECRET}" \
     --s3_url "${S3_URL}" \
     --local_file_name "${PREVIOUS_FILE_NAME}"
+GET_STATUS=$?
+set -e
+
+if [ $GET_STATUS -eq 12 ]; then
+    echo "No existing previous releases file at ${S3_URL}; initializing a new one."
+    mkdir -p "${ARTIFACTS_DIR}"
+    echo '{"releases": []}' > "${ARTIFACTS_DIR}/${PREVIOUS_FILE_NAME}"
+elif [ $GET_STATUS -ne 0 ]; then
+    echo "error: failed to fetch ${S3_URL} (exit code ${GET_STATUS})"
+    exit $GET_STATUS
+fi
 
 echo "=== Append release info to previous releases ==="
 

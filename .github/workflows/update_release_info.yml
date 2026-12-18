@@ -53,18 +53,31 @@ jobs:
           submodules: recursive
       - name: Update info about the release in updates.musescore.org
         run: |
-          S3_URL="s3://updates.musescore.org/feed/latest.xml"
-          S3_ALL_URL="s3://updates.musescore.org/feed/all.xml"
-
-          if [ ${{ inputs.mode }} == "testing" ]; then
-            S3_URL="s3://updates.musescore.org/feed/latest.test.xml"
-            S3_ALL_URL="s3://updates.musescore.org/feed/all.test.xml"
-          fi
-
           bash ./buildscripts/ci/release/make_release_info_file.sh \
             --token ${{ secrets.GITHUB_TOKEN }} \
             --repo ${{ github.repository }} \
             --release_tag "${{ inputs.tag }}"
+
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(python3 -c 'import json; print(json.load(open("build.artifacts/release_info.json")).get("tag_name", ""))')
+          fi
+
+          RELEASE_MAJOR="${TAG#v}"
+          RELEASE_MAJOR="${RELEASE_MAJOR%%.*}"
+          if ! [[ "$RELEASE_MAJOR" =~ ^[0-9]+$ ]]; then
+            echo "error: could not determine major version from tag '${TAG}'"
+            exit 1
+          fi
+
+          S3_FEED_PREFIX="s3://updates.musescore.org/feed/v${RELEASE_MAJOR}"
+          S3_URL="${S3_FEED_PREFIX}/latest.xml"
+          S3_ALL_URL="${S3_FEED_PREFIX}/all.xml"
+
+          if [ "${{ inputs.mode }}" == "testing" ]; then
+            S3_URL="${S3_FEED_PREFIX}/latest.test.xml"
+            S3_ALL_URL="${S3_FEED_PREFIX}/all.test.xml"
+          fi
 
           if [ -n "${{ inputs.major_upgrade_tag }}" ]; then
             bash ./buildscripts/ci/release/make_release_info_file.sh \
@@ -77,6 +90,8 @@ jobs:
               build.artifacts/release_info.json \
               build.artifacts/major_upgrade_info.json
           fi
+
+          echo "Publishing release ${TAG} (major ${RELEASE_MAJOR}, mode ${{ inputs.mode }}) to ${S3_URL}"
 
           bash ./buildscripts/ci/release/push_file_to_s3.sh \
             --s3_key ${{ secrets.S3_KEY_UPDATE }} \
