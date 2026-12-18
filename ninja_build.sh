@@ -198,7 +198,9 @@ case $TARGET in
 
     appimage)
         MUSESCORE_INSTALL_DIR=../MuseScore
-        MUSE_APP_INSTALL_SUFFIX="4portable${MUSE_APP_INSTALL_SUFFIX}" # e.g. "4portable" or "4portablenightly"
+        APP_VERSION=$(cmake -P version.cmake | sed -n 's/^.*MUSE_APP_VERSION  *//p')
+        VERSION_MAJOR="${APP_VERSION%%.*}"
+        MUSE_APP_INSTALL_SUFFIX="${VERSION_MAJOR}portable${MUSE_APP_INSTALL_SUFFIX}" # e.g. "4portable" or "4portablenightly"
         MUSESCORE_NO_RPATH=ON
 
         mkdir -p build.release
@@ -223,7 +225,9 @@ case $TARGET in
 
     appimagedebug)
         MUSESCORE_INSTALL_DIR=../MuseScore
-        MUSE_APP_INSTALL_SUFFIX="4portable${MUSE_APP_INSTALL_SUFFIX}" # e.g. "4portable" or "4portablenightly"
+        APP_VERSION=$(cmake -P version.cmake | sed -n 's/^.*MUSE_APP_VERSION  *//p')
+        VERSION_MAJOR="${APP_VERSION%%.*}"
+        MUSE_APP_INSTALL_SUFFIX="${VERSION_MAJOR}portable${MUSE_APP_INSTALL_SUFFIX}" # e.g. "4portable" or "4portablenightly"
         MUSESCORE_NO_RPATH=ON
 
         mkdir -p build.debug

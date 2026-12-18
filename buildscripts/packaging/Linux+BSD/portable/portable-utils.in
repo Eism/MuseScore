@@ -11,6 +11,9 @@ function main() {
     install )
       installResources "$2" "$3" || errorMsg "Unable to install to '${prefix}'"
       ;;
+    refresh-resources )
+      refreshResources "$2" || errorMsg "Unable to refresh resources in '${prefix}'"
+      ;;
     update|upgrade )
       update "$2" "$3"
       ;;
@@ -43,6 +46,7 @@ Special options for MuseScore Portable AppImage:
   -h, --help                    Displays this help and the normal help (below).
   man, manual, manpage          Displays MuseScore's man page.
   install [-i] [PREFIX]         Installs resources for desktop integration.
+  refresh-resources [PREFIX]    Refreshes desktop integration without moving AppImage.
   update, upgrade [-i] [PREFIX] Update MuseScore to the latest version.
   remove, uninstall [PREFIX]    Removes resources from desktop environment.
   check-depends [exes-only]     Displays system information for developers.
@@ -192,9 +196,14 @@ the command line. (Symlinks are like shortcuts or aliases.)
 EOF
   [ "$interactive" ] && printf "Create symlinks 'mscore@MUSE_APP_INSTALL_SUFFIX@' and 'musescore@MUSE_APP_INSTALL_SUFFIX@' [Y/n]?"
   if [ ! "$interactive" ] || readYes ; then
+    mkdir -p bin
     cd bin
-    ln -sf "${name}" "mscore@MUSE_APP_INSTALL_SUFFIX@"
-    ln -sf "${name}" "musescore@MUSE_APP_INSTALL_SUFFIX@"
+    local link_target="${name}"
+    if [ ! "${APPIMAGE}" -ef "${dest}" ]; then
+      link_target="${APPIMAGE}"
+    fi
+    ln -sf "${link_target}" "mscore@MUSE_APP_INSTALL_SUFFIX@"
+    ln -sf "${link_target}" "musescore@MUSE_APP_INSTALL_SUFFIX@"
   fi
   if ! which "${name}" >/dev/null; then
 cat <<EOF
@@ -206,6 +215,23 @@ the command line you will have to type the full file path, like this:
 This does not affect you if you launch MuseScore by clicking on the icon.
 EOF
   fi
+}
+
+function refreshResources() {
+  if [ "$1" != "" ]; then
+    prefix="$1"
+  elif [ "${EUID}" == "0" ]; then
+    prefix="/usr/local"
+  else
+    prefix="${HOME}/.local"
+  fi
+  mkdir -p "$prefix" || return 1
+  cd "${APPDIR}" || return 1
+  xargs < "install_manifest.txt" -I '%%%' cp -f -P --parents '%%%' -t "$prefix" \
+    || errorMsg "Could not copy files" fatal
+  cd "$prefix" || return 1
+  sed -ri "s|^Exec=[^#%]*(.*)\$|Exec=${APPIMAGE} \1|" "share/applications/org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@.desktop"
+  updateCache "$prefix" || errorMsg "Had trouble updating resource caches"
 }
 
 function update() {
