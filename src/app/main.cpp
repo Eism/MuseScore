@@ -131,10 +131,14 @@ int main(int argc, char** argv)
 
 #if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM)
     // Any OS that uses Freedesktop.org Desktop Entry Specification (e.g. Linux, BSD)
+#ifdef MUSE_APP_DESKTOP_ID
+    QGuiApplication::setDesktopFileName(MUSE_APP_DESKTOP_ID);
+#else
 #ifndef MUSE_APP_INSTALL_SUFFIX
 #define MUSE_APP_INSTALL_SUFFIX ""
 #endif
     QGuiApplication::setDesktopFileName("org.musescore.MuseScore" MUSE_APP_INSTALL_SUFFIX);
+#endif
 #endif
 
     using namespace muse;

@@ -9,7 +9,7 @@
             $  appstreamcli validate [filename]
             $  appstream-util validate [filename]
     -->
-    <id>org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@</id>
+    <id>@MUSE_APP_DESKTOP_ID@</id>
     <metadata_license>CC0-1.0</metadata_license><!-- License of this file -->
     <project_license>GPL-3.0-only</project_license>
     <name>MuseScore</name>
@@ -55,11 +55,11 @@
     <url type="contact">https://musescore.org/en/forum/6</url>
     <url type="vcs-browser">https://github.com/musescore/MuseScore</url>
     <url type="contribute">https://musescore.org/en/contribute</url>
-    <launchable type="desktop-id">org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@.desktop</launchable>
+    <launchable type="desktop-id">@MUSE_APP_DESKTOP_ID@.desktop</launchable>
     <provides>
         <!-- <mediatype> in .desktop file as MimeType -->
         <binary>mscore@MUSE_APP_INSTALL_SUFFIX@</binary>
-        <id>org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@.desktop</id>
+        <id>@MUSE_APP_DESKTOP_ID@.desktop</id>
     </provides>
     <!-- <releases> moved to bottom of this file to keep it out the way -->
     <supports>

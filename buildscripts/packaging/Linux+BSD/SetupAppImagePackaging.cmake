@@ -47,6 +47,16 @@ if(${MUSE_APP_INSTALL_SUFFIX} MATCHES "portable") # Note: "portableanything" wou
     set(CMAKE_INSTALL_PREFIX ${PORTABLE_INSTALL_PATH}/${PORTABLE_INSTALL_NAME}.AppDir) # E.g. "Muse-X.Y.Z-x86_64.AppDir"
     execute_process(COMMAND echo ${CMAKE_INSTALL_PREFIX} OUTPUT_FILE PREFIX.txt)
 
+    if(NOT MUSE_APP_UNSTABLE)
+        if(MUSE_APP_IS_PRERELEASE AND MUSE_APP_RELEASE_CHANNEL)
+            set(PORTABLE_INSTALLED_NAME "MuseScore-Studio-${MUSE_APP_VERSION_MAJOR}-${MUSE_APP_RELEASE_CHANNEL}-${ARCH}.AppImage")
+        else()
+            set(PORTABLE_INSTALLED_NAME "MuseScore-Studio-${MUSE_APP_VERSION_MAJOR}-${ARCH}.AppImage")
+        endif()
+    else()
+        set(PORTABLE_INSTALLED_NAME "")
+    endif()
+
     # Prepare portable scripts:
     configure_file(${CMAKE_CURRENT_LIST_DIR}/portable/AppRun.in AppRun @ONLY)
     configure_file(${CMAKE_CURRENT_LIST_DIR}/portable/portable-utils.in portable-utils @ONLY)
@@ -68,8 +78,8 @@ else()
 endif()
 
 # Install desktop file (perform variable substitution first)
-configure_file(${CMAKE_CURRENT_LIST_DIR}/org.musescore.MuseScore.desktop.in org.musescore.MuseScore${MUSE_APP_INSTALL_SUFFIX}.desktop)
-install(FILES ${PROJECT_BINARY_DIR}/org.musescore.MuseScore${MUSE_APP_INSTALL_SUFFIX}.desktop DESTINATION share/applications)
+configure_file(${CMAKE_CURRENT_LIST_DIR}/org.musescore.MuseScore.desktop.in ${MUSE_APP_DESKTOP_ID}.desktop)
+install(FILES ${PROJECT_BINARY_DIR}/${MUSE_APP_DESKTOP_ID}.desktop DESTINATION share/applications)
 
 # Install appdata file (perform variable substitution first)
 if("${MUSE_APP_INSTALL_SUFFIX}" MATCHES "-")
@@ -80,8 +90,8 @@ if("${MUSE_APP_INSTALL_SUFFIX}" MATCHES "-")
     )
 endif("${MUSE_APP_INSTALL_SUFFIX}" MATCHES "-")
 
-configure_file(${CMAKE_CURRENT_LIST_DIR}/org.musescore.MuseScore.appdata.xml.in org.musescore.MuseScore${MUSE_APP_INSTALL_SUFFIX}.appdata.xml)
-install(FILES ${PROJECT_BINARY_DIR}/org.musescore.MuseScore${MUSE_APP_INSTALL_SUFFIX}.appdata.xml DESTINATION share/metainfo)
+configure_file(${CMAKE_CURRENT_LIST_DIR}/org.musescore.MuseScore.appdata.xml.in ${MUSE_APP_DESKTOP_ID}.appdata.xml)
+install(FILES ${PROJECT_BINARY_DIR}/${MUSE_APP_DESKTOP_ID}.appdata.xml DESTINATION share/metainfo)
 
 # Substitute variables within man pages
 set(MAN_NAME mscore)
