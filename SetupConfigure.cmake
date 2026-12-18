@@ -70,6 +70,12 @@ elseif (BUILD_MODE STREQUAL "TESTING")
     set(MUSE_APP_GUI_IDENTIFIER "${MUSE_APP_GUI_IDENTIFIER}${MUSE_APP_RELEASE_CHANNEL}")
 endif()
 
+if (MUSE_APP_INSTALL_SUFFIX MATCHES "^${MUSE_APP_VERSION_MAJOR}")
+    set(MUSE_APP_DESKTOP_ID "org.musescore.${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_INSTALL_SUFFIX}")
+else()
+    set(MUSE_APP_DESKTOP_ID "org.musescore.${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_VERSION_MAJOR}${MUSE_APP_INSTALL_SUFFIX}")
+endif()
+
 # Branding for framework executables that stand in for the application.
 set(MUSE_APP_ICON_WIN "${PROJECT_SOURCE_DIR}/share/icons/AppIcon/MS4_AppIcon.ico")
 

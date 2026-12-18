@@ -57,7 +57,7 @@ EOF
 }
 
 function printVersion() {
-  local pretty=$(sed -rn "s|^Name=([^#]*)|\1|p" "${APPDIR}/org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@.desktop")
+  local pretty=$(sed -rn "s|^Name=([^#]*)|\1|p" "${APPDIR}/@MUSE_APP_DESKTOP_ID@.desktop")
   local long=$("${APPDIR}/bin/mscore@MUSE_APP_INSTALL_SUFFIX@" --long-version 2>&1 | tail -n 1)
   if [ "$1" == "centered" ]; then
     printf "%*s\n" "$(((${#pretty}+80)/2))" "$pretty"
@@ -131,7 +131,12 @@ cat <<EOF
 Step 2 of 3.
 MuseScore is at: ${APPIMAGE}
 EOF
-  name="$(basename "${APPIMAGE}")"
+  local installed_name="@PORTABLE_INSTALLED_NAME@"
+  if [ -n "${installed_name}" ]; then
+    name="${installed_name}"
+  else
+    name="$(basename "${APPIMAGE}")"
+  fi
   dest="${bin}/${name}"
   if [ ! "$interactive" ] && [ ! "${APPIMAGE}" -ef "${dest}" ]; then
     echo "Moving AppImage to 'PREFIX/bin'."
@@ -187,7 +192,7 @@ EOF
       echo "Please enter 'm', 'c', 'n', or 'h'. ('h' shows help)"
     done
   fi
-  sed -ri "s|^Exec=[^#%]*(.*)\$|Exec=${APPIMAGE} \1|" "share/applications/org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@.desktop"
+  sed -ri "s|^Exec=[^#%]*(.*)\$|Exec=${APPIMAGE} \1|" "share/applications/@MUSE_APP_DESKTOP_ID@.desktop"
   echo "Finished installing MuseScore to $prefix"
 cat <<EOF
 Step 3 of 3.
@@ -230,7 +235,7 @@ function refreshResources() {
   xargs < "install_manifest.txt" -I '%%%' cp -f -P --parents '%%%' -t "$prefix" \
     || errorMsg "Could not copy files" fatal
   cd "$prefix" || return 1
-  sed -ri "s|^Exec=[^#%]*(.*)\$|Exec=${APPIMAGE} \1|" "share/applications/org.musescore.MuseScore@MUSE_APP_INSTALL_SUFFIX@.desktop"
+  sed -ri "s|^Exec=[^#%]*(.*)\$|Exec=${APPIMAGE} \1|" "share/applications/@MUSE_APP_DESKTOP_ID@.desktop"
   updateCache "$prefix" || errorMsg "Had trouble updating resource caches"
 }
 
