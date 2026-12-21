@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Mode: stable, testing(alpha, beta, rc)'
-        default: 'testing'
+        description: 'Mode: stable, preview(alpha, beta, rc)'
+        default: 'preview'
         required: true
       tag:
         description: 'Release tag (latest stable by default)'
@@ -17,8 +17,8 @@ on:
   workflow_call:
     inputs:
       mode:
-        description: 'Mode: stable, testing(alpha, beta, rc)'
-        default: 'testing'
+        description: 'Mode: stable, preview(alpha, beta, rc)'
+        default: 'preview'
         type: string
         required: true
       tag:
@@ -74,9 +74,9 @@ jobs:
           S3_URL="${S3_FEED_PREFIX}/latest.xml"
           S3_ALL_URL="${S3_FEED_PREFIX}/all.xml"
 
-          if [ "${{ inputs.mode }}" == "testing" ]; then
-            S3_URL="${S3_FEED_PREFIX}/latest.test.xml"
-            S3_ALL_URL="${S3_FEED_PREFIX}/all.test.xml"
+          if [ "${{ inputs.mode }}" == "preview" ]; then
+            S3_URL="${S3_FEED_PREFIX}/latest.preview.xml"
+            S3_ALL_URL="${S3_FEED_PREFIX}/all.preview.xml"
           fi
 
           if [ -n "${{ inputs.major_upgrade_tag }}" ]; then

@@ -42,7 +42,7 @@ BUILD_MODE=$(cat $ARTIFACTS_DIR/env/build_mode.env)
 MUSE_APP_BUILD_MODE=dev
 if [ "$BUILD_MODE" == "devel" ]; then MUSE_APP_BUILD_MODE=dev; fi
 if [ "$BUILD_MODE" == "nightly" ]; then MUSE_APP_BUILD_MODE=dev; fi
-if [ "$BUILD_MODE" == "testing" ]; then MUSE_APP_BUILD_MODE=testing; fi
+if [ "$BUILD_MODE" == "preview" ]; then MUSE_APP_BUILD_MODE=preview; fi
 if [ "$BUILD_MODE" == "stable" ]; then MUSE_APP_BUILD_MODE=release; fi
 
 echo "MUSE_APP_BUILD_MODE: $MUSE_APP_BUILD_MODE"

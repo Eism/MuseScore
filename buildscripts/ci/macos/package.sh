@@ -57,8 +57,8 @@ if [ "$BUILD_MODE" == "nightly" ]; then
     APP_NAME="MuseScore Studio $BUILD_VERSION Nightly"
     VOL_NAME="MuseScore-Studio-${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}.${BUILD_NUMBER}-${BUILD_REVISION}"
 fi
-if [ "$BUILD_MODE" == "testing" ]; then
-    APP_NAME="MuseScore Studio $BUILD_VERSION Testing"
+if [ "$BUILD_MODE" == "preview" ]; then
+    APP_NAME="MuseScore Studio $VERSION_MAJOR Preview"
     VOL_NAME="MuseScore-Studio-${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}.${BUILD_NUMBER}-${BUILD_REVISION}"
 fi
 if [ "$BUILD_MODE" == "stable" ]; then

@@ -9,7 +9,7 @@ on:
         default: 'windows_x64 windows_arm64 windows_portable'
         required: true
       build_mode:
-        description: 'Build mode: devel, nightly, testing, stable'
+        description: 'Build mode: devel, nightly, preview, stable'
         default: 'devel'
         required: true
       publish:
@@ -28,7 +28,7 @@ on:
         type: string
         required: true
       build_mode:
-        description: 'Build mode: devel, nightly, testing, stable'
+        description: 'Build mode: devel, nightly, preview, stable'
         default: 'devel'
         type: string
         required: true
@@ -128,7 +128,7 @@ jobs:
         BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)
 
         DO_UPDATE_TS='false'
-        if [[ "$BUILD_MODE" == "testing" || "$BUILD_MODE" == "stable" ]]; then
+        if [[ "$BUILD_MODE" == "preview" || "$BUILD_MODE" == "stable" ]]; then
           DO_UPDATE_TS='true'
           if [ -z "$TRANSIFEX_API_TOKEN" ]; then
             echo "::warning::TRANSIFEX_API_TOKEN is empty; updating .ts files disabled"
@@ -267,7 +267,7 @@ jobs:
 
     - name: Install WiX
       # WiX (needed for the MSI) is not preinstalled on the ARM64 runner image
-      if: matrix.platform == 'windows_arm64' && (env.BUILD_MODE == 'testing' || env.BUILD_MODE == 'stable')
+      if: matrix.platform == 'windows_arm64' && (env.BUILD_MODE == 'preview' || env.BUILD_MODE == 'stable')
       shell: cmd
       run: |
         choco install -y wixtoolset
@@ -355,7 +355,7 @@ jobs:
         BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)
 
         DO_UPDATE_TS='false'
-        if [[ "$BUILD_MODE" == "testing" || "$BUILD_MODE" == "stable" ]]; then
+        if [[ "$BUILD_MODE" == "preview" || "$BUILD_MODE" == "stable" ]]; then
           DO_UPDATE_TS='true'
           if [ -z "$TRANSIFEX_API_TOKEN" ]; then
             echo "::warning::TRANSIFEX_API_TOKEN is empty; updating .ts files disabled"

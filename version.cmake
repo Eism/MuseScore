@@ -42,8 +42,8 @@ if(MUSE_APP_BUILD_MODE MATCHES "dev")
     set(MUSE_APP_RELEASE_CHANNEL "devel")
 endif()
 
-if(MUSE_APP_BUILD_MODE MATCHES "testing")
-    set(MUSE_APP_RELEASE_CHANNEL "testing")
+if(MUSE_APP_BUILD_MODE MATCHES "preview")
+    set(MUSE_APP_RELEASE_CHANNEL "preview")
 endif()
 
 if(MUSE_APP_BUILD_MODE MATCHES "release")

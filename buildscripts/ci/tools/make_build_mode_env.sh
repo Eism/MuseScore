@@ -45,7 +45,7 @@ echo "EVENT: $EVENT"
 MODE_IS_VALID=0
 if [ "$BUILD_MODE" == "devel" ]; then MODE_IS_VALID=1; fi
 if [ "$BUILD_MODE" == "nightly" ]; then MODE_IS_VALID=1; fi
-if [ "$BUILD_MODE" == "testing" ]; then MODE_IS_VALID=1; fi
+if [ "$BUILD_MODE" == "preview" ]; then MODE_IS_VALID=1; fi
 if [ "$BUILD_MODE" == "stable" ]; then MODE_IS_VALID=1; fi
 
 if [ $MODE_IS_VALID -ne 1 ] ; then
@@ -53,7 +53,7 @@ if [ $MODE_IS_VALID -ne 1 ] ; then
     echo "valid modes: "
     echo "  devel - build for developers, usually builds on pull request"
     echo "  nightly - build for testing current development, usually builds once a day"
-    echo "  testing - build for testing before release (alpha, beta, rc), usually builds manually"
+    echo "  preview - build for previewing before release (alpha, beta, rc), usually builds manually"
     echo "  stable - build for release, usually builds manually"
     exit 1
 fi
