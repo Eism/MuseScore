@@ -71,7 +71,7 @@ jobs:
       - name: Generate build number
         id: make_build_number
         run: |
-          bash ./buildscripts/ci/tools/make_build_number.sh
+          bash ./buildscripts/ci/tools/make_build_number.sh 261221001
           BUILD_NUMBER=$(cat ./build.artifacts/env/build_number.env)
           echo "build_number=${BUILD_NUMBER}" >> $GITHUB_OUTPUT
           echo "Generated BUILD_NUMBER: ${BUILD_NUMBER}"
