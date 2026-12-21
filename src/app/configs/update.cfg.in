@@ -1,5 +1,5 @@
 {
-    "app_website_url": "https://www.musescore.org/",
+    "app_website_url": "http://127.0.0.1:18485/",
     "privacy_policy_url": "https://www.musescore.org/about/desktop-privacy-policy",
     "allow_in_place_major_upgrade": false,
     "latest": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.xml",
