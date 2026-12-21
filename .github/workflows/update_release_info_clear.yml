@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Mode: stable, preview(alpha, beta, rc)'
+        description: 'Mode: stable, preview (alpha, beta, rc), testing (QA feed)'
         required: true
-        default: 'preview'
+        default: 'testing'
 
 defaults:
   run:
@@ -22,10 +22,12 @@ jobs:
           submodules: recursive
       - name: Clear info about the latest release in musescore-updates
         run: |
-          S3_URL="s3://musescore-updates/feed/latest.xml"
-          if [ ${{ inputs.mode }} == "preview" ]; then
-            S3_URL="s3://musescore-updates/feed/latest.preview.xml"
-          fi
+          case "${{ inputs.mode }}" in
+            stable)  S3_URL="s3://musescore-updates/feed/latest.xml" ;;
+            preview) S3_URL="s3://musescore-updates/feed/latest.preview.xml" ;;
+            testing) S3_URL="s3://musescore-updates/feed/latest.test.xml" ;;
+            *) echo "error: unknown mode '${{ inputs.mode }}'"; exit 1 ;;
+          esac
 
           bash ./buildscripts/ci/release/make_empty_release_info_file.sh
 
