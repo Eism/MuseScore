@@ -257,7 +257,7 @@ jobs:
         SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_MUSE_AUTH_TOKEN }}
         SENTRY_ORG: sentry
       run: |
-        APP_BIN=$(find build.release/src/app/ -type f -name 'mscore4portable*' -print -quit)
+        APP_BIN=$(find build.release/src/app/ -type f -name 'mscore*portable*' -print -quit)
         if [ -z "$APP_BIN" ]; then echo "error: app binary not found"; exit 1; fi
 
         cmake -DFILES="$APP_BIN" -P ./muse/buildscripts/ci/tools/sentry/upload_debug_files.cmake
