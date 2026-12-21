@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Mode: stable, preview(alpha, beta, rc)'
-        default: 'preview'
+        description: 'Mode: stable, preview (alpha, beta, rc), testing (QA feed)'
+        default: 'testing'
         required: true
       tag:
         description: 'Release tag (latest stable by default)'
@@ -17,8 +17,8 @@ on:
   workflow_call:
     inputs:
       mode:
-        description: 'Mode: stable, preview(alpha, beta, rc)'
-        default: 'preview'
+        description: 'Mode: stable, preview (alpha, beta, rc), testing (QA feed)'
+        default: 'testing'
         type: string
         required: true
       tag:
@@ -71,13 +71,24 @@ jobs:
           fi
 
           S3_FEED_PREFIX="s3://updates.musescore.org/feed/v${RELEASE_MAJOR}"
-          S3_URL="${S3_FEED_PREFIX}/latest.xml"
-          S3_ALL_URL="${S3_FEED_PREFIX}/all.xml"
-
-          if [ "${{ inputs.mode }}" == "preview" ]; then
-            S3_URL="${S3_FEED_PREFIX}/latest.preview.xml"
-            S3_ALL_URL="${S3_FEED_PREFIX}/all.preview.xml"
-          fi
+          case "${{ inputs.mode }}" in
+            stable)
+              S3_URL="${S3_FEED_PREFIX}/latest.xml"
+              S3_ALL_URL="${S3_FEED_PREFIX}/all.xml"
+              ;;
+            preview)
+              S3_URL="${S3_FEED_PREFIX}/latest.preview.xml"
+              S3_ALL_URL="${S3_FEED_PREFIX}/all.preview.xml"
+              ;;
+            testing)
+              S3_URL="${S3_FEED_PREFIX}/latest.test.xml"
+              S3_ALL_URL="${S3_FEED_PREFIX}/all.test.xml"
+              ;;
+            *)
+              echo "error: unknown mode '${{ inputs.mode }}' (expected stable, preview, or testing)"
+              exit 1
+              ;;
+          esac
 
           if [ -n "${{ inputs.major_upgrade_tag }}" ]; then
             bash ./buildscripts/ci/release/make_release_info_file.sh \

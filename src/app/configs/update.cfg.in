@@ -4,6 +4,8 @@
     "allow_in_place_major_upgrade": false,
     "latest": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.xml",
     "latest.preview": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.preview.xml",
+    "latest.test": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.test.xml",
     "all": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.xml",
-    "all.preview": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.preview.xml"
+    "all.preview": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.preview.xml",
+    "all.test": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.test.xml"
 }
