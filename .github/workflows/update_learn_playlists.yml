@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Mode: stable, testing'
-        default: 'testing'
+        description: 'Mode: stable, preview'
+        default: 'preview'
         required: true
   workflow_call:
     inputs:
       mode:
-        description: 'Mode: stable, testing'
-        default: 'testing'
+        description: 'Mode: stable, preview'
+        default: 'preview'
         type: string
         required: true
       environment:

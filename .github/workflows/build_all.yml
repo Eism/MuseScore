@@ -9,7 +9,7 @@ on:
         default: 'backend linux_arm64 linux_x64 macos windows_arm64 windows_x64 windows_portable'
         required: true
       build_mode:
-        description: 'Build mode: devel,nightly,testing,stable'
+        description: 'Build mode: devel,nightly,preview,stable'
         default: 'devel'
         required: true
       publish:
@@ -32,7 +32,7 @@ on:
         type: string
         required: true
       build_mode:
-        description: 'Build mode: devel,nightly,testing,stable'
+        description: 'Build mode: devel,nightly,preview,stable'
         default: 'devel'
         type: string
         required: true
@@ -173,7 +173,7 @@ jobs:
         BUILD_MODE="$(<"${ARTIFACTS_DIR}/env/build_mode.env")"
 
         case "${BUILD_MODE}" in
-        testing)  MUSE_APP_BUILD_MODE=testing;;
+        preview)  MUSE_APP_BUILD_MODE=preview;;
         stable)   MUSE_APP_BUILD_MODE=release;;
         *)        MUSE_APP_BUILD_MODE=dev;;
         esac

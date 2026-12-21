@@ -52,7 +52,7 @@ if [ -z "$BUILD_VERSION" ]; then echo "error: not set BUILD_VERSION"; exit 1; fi
 PACKTYPE=appimage
 if [ "$BUILD_MODE" == "devel" ]; then PACKTYPE=appimage; fi
 if [ "$BUILD_MODE" == "nightly" ]; then PACKTYPE=appimage; fi
-if [ "$BUILD_MODE" == "testing" ]; then PACKTYPE=appimage; fi
+if [ "$BUILD_MODE" == "preview" ]; then PACKTYPE=appimage; fi
 if [ "$BUILD_MODE" == "stable" ]; then PACKTYPE=appimage; fi
 
 MAJOR_VERSION="${BUILD_VERSION%%.*}"

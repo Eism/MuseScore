@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       build_mode:
-        description: 'Build mode: devel, nightly, testing, stable'
+        description: 'Build mode: devel, nightly, preview, stable'
         default: 'devel'
         required: true
       publish:
@@ -19,7 +19,7 @@ on:
   workflow_call:
     inputs:
       build_mode:
-        description: 'Build mode: devel, nightly, testing, stable'
+        description: 'Build mode: devel, nightly, preview, stable'
         default: 'devel'
         type: string
         required: true
@@ -132,7 +132,7 @@ jobs:
         fi
 
         DO_UPDATE_TS='false'
-        if [[ "$BUILD_MODE" == "testing" || "$BUILD_MODE" == "stable" ]]; then
+        if [[ "$BUILD_MODE" == "preview" || "$BUILD_MODE" == "stable" ]]; then
           DO_UPDATE_TS='true'
           if [ -z "$TRANSIFEX_API_TOKEN" ]; then
             echo "::warning::TRANSIFEX_API_TOKEN is empty; updating .ts files disabled"

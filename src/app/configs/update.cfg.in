@@ -3,7 +3,7 @@
     "privacy_policy_url": "https://www.musescore.org/about/desktop-privacy-policy",
     "allow_in_place_major_upgrade": false,
     "latest": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.xml",
-    "latest.test": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.test.xml",
+    "latest.preview": "@MUSE_APP_UPDATE_FEED_BASE_URL@/latest.preview.xml",
     "all": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.xml",
-    "all.test": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.test.xml"
+    "all.preview": "@MUSE_APP_UPDATE_FEED_BASE_URL@/all.preview.xml"
 }

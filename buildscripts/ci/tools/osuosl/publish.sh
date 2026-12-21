@@ -57,9 +57,9 @@ if [ "$OS_IS_VALID" == "0" ]; then echo "error: Not valid OS: $OS, allowed: 'lin
 
 BUILD_DIR=""
 if [ "$BUILD_MODE" == "nightly" ]; then BUILD_DIR="nightly"; else
-if [ "$BUILD_MODE" == "testing" ]; then BUILD_DIR="testing"; else
+if [ "$BUILD_MODE" == "preview" ]; then BUILD_DIR="preview"; else
 if [ "$BUILD_MODE" == "stable" ]; then BUILD_DIR="stable"; else
-echo "error: Not valid BUILD_MODE: $BUILD_MODE, allowed: 'nightly', 'testing', 'stable'"; exit 1;
+echo "error: Not valid BUILD_MODE: $BUILD_MODE, allowed: 'nightly', 'preview', 'stable'"; exit 1;
 fi fi fi
 
 if [ -z "$ARTIFACT_NAME" ]; then echo "error: not set ARTIFACT_NAME"; exit 1; fi

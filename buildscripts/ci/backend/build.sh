@@ -47,7 +47,7 @@ MUSE_APP_BUILD_MODE=dev
 
 case "${BUILD_MODE}" in
 "devel")   MUSE_APP_BUILD_MODE=dev;;
-"testing") MUSE_APP_BUILD_MODE=testing;;
+"preview") MUSE_APP_BUILD_MODE=preview;;
 "stable")  MUSE_APP_BUILD_MODE=release;;
 esac
 

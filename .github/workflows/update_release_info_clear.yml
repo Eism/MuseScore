@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Mode: stable, testing(alpha, beta, rc)'
+        description: 'Mode: stable, preview(alpha, beta, rc)'
         required: true
-        default: 'testing'
+        default: 'preview'
 
 defaults:
   run:
@@ -23,8 +23,8 @@ jobs:
       - name: Clear info about the latest release in musescore-updates
         run: |
           S3_URL="s3://musescore-updates/feed/latest.xml"
-          if [ ${{ inputs.mode }} == "testing" ]; then
-            S3_URL="s3://musescore-updates/feed/latest.test.xml"
+          if [ ${{ inputs.mode }} == "preview" ]; then
+            S3_URL="s3://musescore-updates/feed/latest.preview.xml"
           fi
 
           bash ./buildscripts/ci/release/make_empty_release_info_file.sh

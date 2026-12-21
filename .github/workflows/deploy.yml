@@ -63,7 +63,7 @@ jobs:
     secrets: inherit
     with:
       platforms: ${{ inputs.platforms }}
-      build_mode: ${{ inputs.release_type == 'stable' && 'stable' || 'testing' }}
+      build_mode: ${{ inputs.release_type == 'stable' && 'stable' || 'preview' }}
       publish: ${{ inputs.create_tag && 'on' || 'off' }}
       deploy_backend: 'on'
       sentry_project: ${{ (inputs.create_tag && inputs.release_type == 'stable') && 'mu4' || 'sandbox' }}
@@ -75,7 +75,7 @@ jobs:
     uses: $/.github/workflows/update_learn_playlists.yml
     secrets: inherit
     with:
-      mode: ${{ inputs.create_tag && 'stable' || 'testing' }}
+      mode: ${{ inputs.create_tag && 'stable' || 'preview' }}
       environment: production # requires approval
 
   create_release:
@@ -136,6 +136,6 @@ jobs:
     uses: $/.github/workflows/update_release_info.yml
     secrets: inherit
     with:
-      mode: ${{ inputs.release_type == 'stable' && 'stable' || 'testing' }}
+      mode: ${{ inputs.release_type == 'stable' && 'stable' || 'preview' }}
       tag: ${{ needs.plan.outputs.tag_name }}
       environment: production # requires approval

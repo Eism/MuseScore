@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       build_mode:
-        description: 'Build mode: devel, nightly, testing, stable'
+        description: 'Build mode: devel, nightly, preview, stable'
         default: 'devel'
         required: true
       publish_web_build:
@@ -16,7 +16,7 @@ on:
   workflow_call:
     inputs:
       build_mode:
-        description: 'Build mode: devel, nightly, testing, stable'
+        description: 'Build mode: devel, nightly, preview, stable'
         default: 'devel'
         type: string
         required: true
