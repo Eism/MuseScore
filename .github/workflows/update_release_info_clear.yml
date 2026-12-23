@@ -20,12 +20,19 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
-      - name: Clear info about the latest release in musescore-updates
+      - name: Clear info about the latest release in updates.musescore.org
         run: |
+          RELEASE_MAJOR=$(sed -n 's/^set(MUSE_APP_VERSION_MAJOR "\([0-9]*\)").*/\1/p' version.cmake)
+          if ! [[ "$RELEASE_MAJOR" =~ ^[0-9]+$ ]]; then
+            echo "error: could not determine MUSE_APP_VERSION_MAJOR from version.cmake"
+            exit 1
+          fi
+
+          S3_FEED_PREFIX="s3://updates.musescore.org/feed/v${RELEASE_MAJOR}"
           case "${{ inputs.mode }}" in
-            stable)  S3_URL="s3://musescore-updates/feed/latest.xml" ;;
-            preview) S3_URL="s3://musescore-updates/feed/latest.preview.xml" ;;
-            testing) S3_URL="s3://musescore-updates/feed/latest.test.xml" ;;
+            stable)  S3_URL="${S3_FEED_PREFIX}/latest.xml" ;;
+            preview) S3_URL="${S3_FEED_PREFIX}/latest.preview.xml" ;;
+            testing) S3_URL="${S3_FEED_PREFIX}/latest.test.xml" ;;
             *) echo "error: unknown mode '${{ inputs.mode }}'"; exit 1 ;;
           esac
 

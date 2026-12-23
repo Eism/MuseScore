@@ -6,4 +6,4 @@ export XDG_RUNTIME_DIR=/tmp/runtime-root
 export QT_QPA_PLATFORM=offscreen
 export MU_QT_QPA_PLATFORM=offscreen
 
-exec "$HERE/bin/mscore4portable"* "$@"
+exec "$HERE/bin/mscore"*portable* "$@"
